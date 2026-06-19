@@ -819,6 +819,23 @@ function sendMessage($chatID, $messaggio, $token) {
 	}
 	
 
+	############## SET STATUS PERBAIKAN ########################
+	// Toggle status perbaikan untuk logger yang sedang dipilih (dari session log_id).
+	public function set_perbaikan()
+	{
+		$log_id  = $this->session->userdata('log_id');
+		$kembali = $this->input->post('kembali');
+		if (empty($kembali)) { $kembali = 'datamasuk/data_awlr'; }
+
+		if (!empty($log_id)) {
+			$row  = $this->db->where('id_logger', $log_id)->get('t_logger')->row();
+			$baru = ($row && isset($row->status_perbaikan) && $row->status_perbaikan == 1) ? 0 : 1;
+			$this->db->where('id_logger', $log_id);
+			$this->db->update('t_logger', array('status_perbaikan' => $baru));
+		}
+		redirect($kembali);
+	}
+
 	############## END ########################
 
 }

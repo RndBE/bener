@@ -58,6 +58,7 @@ class Analisa extends CI_Controller {
 
 					}
 
+					if (isset($loklogger->status_perbaikan) && $loklogger->status_perbaikan == 1) { $icon_marker = base_url()."pin_marker/".$loklogger->icon."coklat.png"; $status = '<p style="color:#8B5E3C"><strong>Sedang Diperbaiki</strong></p>'; }
 					$marker['position'] = $loklogger->latitude.','.$loklogger->longitude;
 
 					$content =
@@ -179,6 +180,7 @@ class Analisa extends CI_Controller {
 
 					}
 
+					if (isset($loklogger->status_perbaikan) && $loklogger->status_perbaikan == 1) { $icon_marker = base_url()."pin_marker/".$loklogger->icon."coklat.png"; $status = '<p style="color:#8B5E3C"><strong>Sedang Diperbaiki</strong></p>'; }
 					$marker['position'] = $loklogger->latitude.','.$loklogger->longitude;
 
 					$content =

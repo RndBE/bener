@@ -21,6 +21,14 @@
 	}
 	$note = isset($note) ? $note : '';
 
+	// ---------- Status perbaikan logger yang sedang dipilih ----------
+	$logger_dipilih   = !empty($cur_log);
+	$status_perbaikan = 0;
+	if ($logger_dipilih) {
+		$rowlog = $this->db->where('id_logger', $cur_log)->get('t_logger')->row();
+		$status_perbaikan = ($rowlog && isset($rowlog->status_perbaikan) && $rowlog->status_perbaikan == 1) ? 1 : 0;
+	}
+
 	// ---------- Hitung kelengkapan & data hilang ----------
 	$has_detail = false; $missing_ranges = array(); $missing_count = 0;
 	$expected = 1440; $masuk = count($rows); $pct = 0; $pct_disp = 0; $bar_w = 0;
@@ -133,6 +141,10 @@
 			cursor:pointer; color:#fff; background:var(--primary); transition:background .15s;}
 		.btn:hover{background:var(--primary-d)}
 		.btn.ghost{background:#eef2f7; color:var(--text)} .btn.ghost:hover{background:#e0e6ee}
+		.btn.fix-off{background:#8B5E3C} .btn.fix-off:hover{background:#74492c}
+		.btn.fix-on{background:#16a34a} .btn.fix-on:hover{background:#138a3e}
+		.repair-badge{display:inline-flex; align-items:center; gap:6px; background:#8B5E3C; color:#fff;
+			border-radius:999px; padding:4px 12px; font-size:12px; font-weight:600; margin-left:8px;}
 		.spacer{flex:1 1 auto}
 
 		.card{background:var(--card); border:1px solid var(--border); border-radius:12px;
@@ -174,6 +186,9 @@
 		ID Logger: <b><?php echo $cur_log ? html_escape($cur_log) : '—'; ?></b>
 		<?php if (!empty($completeness)): ?>
 			&nbsp;•&nbsp; Tanggal: <b><?php echo $cur_tgl ? html_escape($cur_tgl) : '—'; ?></b>
+		<?php endif; ?>
+		<?php if ($status_perbaikan): ?>
+			<span class="repair-badge">🛠 Sedang Diperbaiki</span>
 		<?php endif; ?>
 	</div>
 	<?php if ($note !== ''): ?><div class="note"><?php echo html_escape($note); ?></div><?php endif; ?>
@@ -238,6 +253,23 @@
 			<button class="btn" name="btntgl" type="submit">Cari</button>
 		<?php echo form_close(); ?>
 		<?php endif; ?>
+
+		<div class="field">
+			<label>Status Perbaikan</label>
+			<?php if ($logger_dipilih): ?>
+				<?php echo form_open('datamasuk/set_perbaikan'); ?>
+					<input type="hidden" name="kembali" value="<?php echo html_escape($refresh_action); ?>">
+					<button class="btn <?php echo $status_perbaikan ? 'fix-on' : 'fix-off'; ?>" type="submit">
+						<?php echo $status_perbaikan ? '✓ Selesai Perbaikan' : '🛠 Set Sedang Diperbaiki'; ?>
+					</button>
+				<?php echo form_close(); ?>
+			<?php else: ?>
+				<button class="btn" type="button" disabled
+					title="Pilih Id Logger dulu" style="opacity:.5;cursor:not-allowed">
+					🛠 Set Sedang Diperbaiki
+				</button>
+			<?php endif; ?>
+		</div>
 
 		<div class="spacer"></div>
 

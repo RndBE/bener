@@ -148,8 +148,8 @@ class Dashboard extends CI_Controller {
 						$content[]='
 						<div class="row-fluid">
 						<div class="widget-box" style="background-color:#dfe4e6c2">
-						<div class="widget-title" style="background-color:'.$color.'"><span class="icon"><i class="icon-flag"></i></span>
-						<h5>'.$log->nama_logger.' </h5>
+						<div class="widget-title" style="background-color:'.((isset($log->status_perbaikan) && $log->status_perbaikan == 1) ? '#8B5E3C' : $color).'"><span class="icon"><i class="icon-flag"></i></span>
+						<h5>'.$log->nama_logger.((isset($log->status_perbaikan) && $log->status_perbaikan == 1) ? ' <span style="font-size:11px;background:#8B5E3C;color:#fff;padding:1px 6px;border-radius:4px;">Sedang Diperbaiki</span>' : '').' </h5>
 
 						<div style="text-align: right;font-size: 12px;
 						font-weight: bold;
@@ -267,8 +267,8 @@ class Dashboard extends CI_Controller {
 					$content[]='
 				<div class="span6">
 	    		<div class="widget-box" style="background-color:#f5f7f6e0">
-	    		<div class="widget-title" style="background-color:'.$color.'"><span class="icon"><i class="icon-flag"></i></span>
-				<h5>'.$log->nama_logger.' </h5>
+	    		<div class="widget-title" style="background-color:'.((isset($log->status_perbaikan) && $log->status_perbaikan == 1) ? '#8B5E3C' : $color).'"><span class="icon"><i class="icon-flag"></i></span>
+				<h5>'.$log->nama_logger.((isset($log->status_perbaikan) && $log->status_perbaikan == 1) ? ' <span style="font-size:11px;background:#8B5E3C;color:#fff;padding:1px 6px;border-radius:4px;">Sedang Diperbaiki</span>' : '').' </h5>
 			 
 				<div style="text-align: right;font-size: 12px;
                 font-weight: bold;
